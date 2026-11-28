@@ -15,7 +15,7 @@ resource "terraform_data" "image" {
     google_service_account_iam_member.cloudbuild_uses_builder,
   ]
 
-  input = var.git_commit
+  triggers_replace = var.git_commit
 
   provisioner "local-exec" {
     working_dir = "${path.module}/../../app"

@@ -165,7 +165,7 @@ resource "terraform_data" "migrate" {
     terraform_data.db_grant,
   ]
 
-  input = var.git_commit
+  triggers_replace = var.git_commit
 
   provisioner "local-exec" {
     command = "gcloud run jobs execute meridian-migrate --region=${var.region} --project=${var.project_id} --wait"

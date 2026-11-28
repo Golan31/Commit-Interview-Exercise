@@ -125,7 +125,7 @@ resource "terraform_data" "db_grant" {
     google_storage_bucket_iam_member.sql_import,
   ]
 
-  input = filemd5("${path.module}/../../db/grant.sql")
+  triggers_replace = filemd5("${path.module}/../../db/grant.sql")
 
   provisioner "local-exec" {
     command = "gcloud sql import sql ${google_sql_database_instance.app.name} gs://${google_storage_bucket.db_bootstrap.name}/${google_storage_bucket_object.grant.name} --database=${local.db_name} --user=postgres --project=${var.project_id} --quiet"
