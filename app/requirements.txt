@@ -1,0 +1,2 @@
+google-cloud-secret-manager>=2.24,<3
+psycopg[binary]>=3.2,<4
