@@ -8,6 +8,8 @@ Cloud Run was the right choice for a compute service because of the time constra
 
 All of the code was written by Grok 4.7 using Cursor and verified by me.
 
+The exercise started at 11:38 and stopped at 16:35.
+
 ## Request path
 
 `app/main.py` listens on `PORT`. On each `GET /health` it reads two Secret Manager versions with the runtime service account, then opens a TLS connection to the Private Service Connect address and runs `SELECT 1`. `db` and `secret` are the result of those calls. `candidate`, `commit`, and `region` come from the Cloud Run environment. `commit` is the short SHA passed in as `TF_VAR_git_commit` at apply time.
