@@ -25,9 +25,10 @@ locals {
 }
 
 resource "google_cloud_run_v2_service" "api" {
-  name     = "meridian-api"
-  location = var.region
-  ingress  = "INGRESS_TRAFFIC_ALL"
+  name                = "meridian-api"
+  location            = var.region
+  ingress             = "INGRESS_TRAFFIC_ALL"
+  deletion_protection = false
 
   template {
     service_account                  = google_service_account.runtime.email
@@ -107,8 +108,9 @@ resource "google_cloud_run_v2_service_iam_member" "public" {
 }
 
 resource "google_cloud_run_v2_job" "migrate" {
-  name     = "meridian-migrate"
-  location = var.region
+  name                = "meridian-migrate"
+  location            = var.region
+  deletion_protection = false
 
   template {
     template {

@@ -102,10 +102,16 @@ resource "google_project_service_identity" "sql" {
   depends_on = [google_project_service.app]
 }
 
+# Cloud SQL import uses the per-instance service account, not the project service agent.
 resource "google_storage_bucket_iam_member" "sql_import" {
+  for_each = toset([
+    "roles/storage.objectViewer",
+    "roles/storage.legacyBucketReader",
+  ])
+
   bucket = google_storage_bucket.db_bootstrap.name
-  role   = "roles/storage.objectViewer"
-  member = "serviceAccount:${google_project_service_identity.sql.email}"
+  role   = each.value
+  member = "serviceAccount:${google_sql_database_instance.app.service_account_email_address}"
 }
 
 # PostgreSQL 15+ does not let a new user create objects in schema public.
