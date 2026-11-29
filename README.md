@@ -8,7 +8,7 @@ Cloud Run was the right choice for a compute service because of the time constra
 
 All of the code was written by Grok 4.7 using Cursor and verified by me.
 
-The exercise started at 11:38 and stopped at 16:35.
+The exercise started at 28/11/2026 11:38 and stopped at 16:35.
 
 ## Request path
 
